@@ -1,10 +1,10 @@
 "use client"
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const MDiv: any = motion.div
 const MH1: any = motion.h1
-const MP: any = motion.p
 
 const slides = [
   {
@@ -44,7 +44,8 @@ export default function Hero() {
   const slide = slides[current]
 
   return (
-    <section className="relative w-full h-[100vh] overflow-hidden">
+    <section className="relative w-full h-[100vh] overflow-hidden flex items-center">
+      {/* Animated background */}
       <AnimatePresence mode="wait">
         <MDiv
           key={current}
@@ -52,7 +53,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8 }}
-          className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} flex items-center`}
+          className={`absolute inset-0 bg-gradient-to-br ${slide.gradient}`}
         >
           {/* Decorative elements */}
           <div className="absolute top-20 right-10 w-72 h-72 bg-brand-orange/10 rounded-full blur-3xl" />
@@ -66,42 +67,53 @@ export default function Hero() {
               ))}
             </svg>
           </div>
-
-          <div className="container mx-auto px-6 relative z-10">
-            <div className="max-w-3xl">
-              <MDiv initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>
-                <span className="inline-block px-4 py-1.5 bg-brand-orange/20 border border-brand-orange/40 text-brand-orange-light text-sm font-medium rounded-full mb-6">
-                  ✨ DSDW Dental Hospital — Karachi
-                </span>
-              </MDiv>
-
-              <MH1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.7 }} className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight">
-                {slide.title}
-              </MH1>
-
-              <MDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}>
-                <p className="mt-4 text-xl md:text-2xl text-brand-orange-light font-semibold">{slide.subtitle}</p>
-                <p className="mt-3 text-lg text-white/70 max-w-xl">{slide.desc}</p>
-              </MDiv>
-
-              <MDiv initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.6 }} className="mt-8 flex flex-wrap gap-4">
-                <a href="/appointments" className="px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-full transition-all shadow-lg shadow-brand-orange/30 hover:shadow-xl hover:scale-105">
-                  📅 Book Appointment
-                </a>
-                <a href="tel:03432968466" className="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition-all">
-                  📞 Call: 0343-2968466
-                </a>
-              </MDiv>
-
-              {/* Hours badge */}
-              <MDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1, duration: 0.5 }} className="mt-8 inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-full text-white/80 text-sm">
-                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                Open Daily: 10 AM – 2 PM &amp; 4 PM – 10 PM
-              </MDiv>
-            </div>
-          </div>
         </MDiv>
       </AnimatePresence>
+
+      {/* Static content overlay - always rendered so buttons are always clickable */}
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-3xl">
+          <span className="inline-block px-4 py-1.5 bg-brand-orange/20 border border-brand-orange/40 text-brand-orange-light text-sm font-medium rounded-full mb-6">
+            ✨ DSDW Dental Hospital — Karachi
+          </span>
+
+          {/* Animated text content per slide */}
+          <AnimatePresence mode="wait">
+            <MDiv
+              key={current}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <MH1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight">
+                {slide.title}
+              </MH1>
+              <p className="mt-4 text-xl md:text-2xl text-brand-orange-light font-semibold">{slide.subtitle}</p>
+              <p className="mt-3 text-lg text-white/70 max-w-xl">{slide.desc}</p>
+            </MDiv>
+          </AnimatePresence>
+
+          {/* CTA buttons — static, always visible and clickable */}
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/appointments"
+              className="px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-full transition-all shadow-lg shadow-brand-orange/30 hover:shadow-xl hover:scale-105"
+            >
+              📅 Book Appointment
+            </Link>
+            <a href="tel:03432968466" className="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition-all">
+              📞 Call: 0343-2968466
+            </a>
+          </div>
+
+          {/* Hours badge — static */}
+          <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur rounded-full text-white/80 text-sm">
+            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+            Open Daily: 10 AM – 2 PM &amp; 4 PM – 10 PM
+          </div>
+        </div>
+      </div>
 
       {/* Slide indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
