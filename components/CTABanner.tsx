@@ -1,4 +1,5 @@
 "use client"
+import Link from 'next/link'
 import ScrollReveal from './ScrollReveal'
 
 export default function CTABanner() {
@@ -15,9 +16,9 @@ export default function CTABanner() {
             <h2 className="text-3xl md:text-5xl font-extrabold text-white">Ready for Your Best Smile?</h2>
             <p className="mt-4 text-lg text-white/70">Book your appointment today and experience world-class dental care at DSDW.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a href="/appointments" className="px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-full transition-all shadow-lg shadow-brand-orange/30 hover:scale-105">
+              <Link href="/appointments" className="px-8 py-4 bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold rounded-full transition-all shadow-lg shadow-brand-orange/30 hover:scale-105">
                 📅 Schedule Appointment
-              </a>
+              </Link>
               <a href="tel:03432968466" className="px-8 py-4 border-2 border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition-all">
                 📞 0343-2968466
               </a>
