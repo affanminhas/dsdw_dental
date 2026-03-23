@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "setup": "npm ci",
+    "dev:daemon": "next dev > logs.txt 2>&1 & npx wait-on http://localhost:3000 --timeout 60000"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.29.0",
@@ -21,6 +23,7 @@
     "autoprefixer": "10.4.14",
     "postcss": "8.4.24",
     "tailwindcss": "3.4.8",
-    "typescript": "5.2.2"
+    "typescript": "5.2.2",
+    "wait-on": "^9.0.4"
   }
 }
